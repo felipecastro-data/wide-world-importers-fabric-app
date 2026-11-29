@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "wwi-app"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e253c152-ef32-ae87-4d11-e0ce7c3d143c"
+  }
+}

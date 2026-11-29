@@ -1,0 +1,36 @@
+services:
+  auth:
+    expiryInMinutes: 60
+    password:
+      enabled: false
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    allowedRedirectUris:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+    enabled: true
+  data:
+    dialect: ''
+    allowIntrospection: false
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    indexDocument: index.html
+    anonymousAccess: false
+    embedded:
+      only: false
+    enabled: true
+  functions:
+    enabled: false
+connectors:
+  wwiwarehouse:
+    connector: fabric-warehouse
+    operations:
+    - name: read
+    auth:
+      type: application
+    config:
+      workspaceId: 05d02c8a-d79e-48c3-982c-343ca2ce5c62
+      itemId: b15ece1f-43bb-4998-b879-0268e7c0b414

@@ -1,0 +1,478 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v1.5.56/dab.draft.schema.json",
+  "entities": {
+    "KpiSummary": {
+      "source": "app.kpi_summary",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "KpiId": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Revenue": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Profit": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Tax": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Units": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Orders": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Customers": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "StockItems": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Salespeople": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "SaleLines": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "FirstSaleDate": {
+            "dbType": "DATETIME2",
+            "nullable": false
+          },
+          "LastSaleDate": {
+            "dbType": "DATETIME2",
+            "nullable": false
+          },
+          "RefreshedAt": {
+            "dbType": "DATETIME2",
+            "nullable": false
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_KpiSummaries",
+            "columns": [
+              "KpiId"
+            ]
+          }
+        }
+      },
+      "keyFields": [
+        "KpiId"
+      ],
+      "mappings": {
+        "KpiId": "kpiId",
+        "Revenue": "revenue",
+        "Profit": "profit",
+        "Tax": "tax",
+        "Units": "units",
+        "Orders": "orders",
+        "Customers": "customers",
+        "StockItems": "stockItems",
+        "Salespeople": "salespeople",
+        "SaleLines": "saleLines",
+        "FirstSaleDate": "firstSaleDate",
+        "LastSaleDate": "lastSaleDate",
+        "RefreshedAt": "refreshedAt"
+      }
+    },
+    "SalesBySegment": {
+      "source": "app.sales_by_segment",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "SegmentType": {
+            "dbType": "VARCHAR(20)",
+            "nullable": false
+          },
+          "Segment": {
+            "dbType": "VARCHAR(50)",
+            "nullable": false
+          },
+          "Revenue": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Profit": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Customers": {
+            "dbType": "INT",
+            "nullable": false
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_SalesBySegments",
+            "columns": [
+              "SegmentType",
+              "Segment"
+            ]
+          }
+        }
+      },
+      "keyFields": [
+        "SegmentType",
+        "Segment"
+      ],
+      "mappings": {
+        "SegmentType": "segmentType",
+        "Segment": "segment",
+        "Revenue": "revenue",
+        "Profit": "profit",
+        "Customers": "customers"
+      }
+    },
+    "SalesByState": {
+      "source": "app.sales_by_state",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "StateProvince": {
+            "dbType": "VARCHAR(100)",
+            "nullable": false
+          },
+          "Country": {
+            "dbType": "VARCHAR(60)",
+            "nullable": false
+          },
+          "SalesTerritory": {
+            "dbType": "VARCHAR(50)",
+            "nullable": false
+          },
+          "Revenue": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Profit": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Units": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Customers": {
+            "dbType": "INT",
+            "nullable": false
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_SalesByStates",
+            "columns": [
+              "StateProvince"
+            ]
+          }
+        }
+      },
+      "keyFields": [
+        "StateProvince"
+      ],
+      "mappings": {
+        "StateProvince": "stateProvince",
+        "Country": "country",
+        "SalesTerritory": "salesTerritory",
+        "Revenue": "revenue",
+        "Profit": "profit",
+        "Units": "units",
+        "Customers": "customers"
+      }
+    },
+    "SalesDaily": {
+      "source": "app.sales_daily",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "SaleDate": {
+            "dbType": "DATETIME2",
+            "nullable": false
+          },
+          "Revenue": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Profit": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Units": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Orders": {
+            "dbType": "INT",
+            "nullable": false
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_SalesDailies",
+            "columns": [
+              "SaleDate"
+            ]
+          }
+        }
+      },
+      "keyFields": [
+        "SaleDate"
+      ],
+      "mappings": {
+        "SaleDate": "saleDate",
+        "Revenue": "revenue",
+        "Profit": "profit",
+        "Units": "units",
+        "Orders": "orders"
+      }
+    },
+    "SalesRep": {
+      "source": "app.salespeople",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "WWIEmployeeID": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Employee": {
+            "dbType": "VARCHAR(50)",
+            "nullable": false
+          },
+          "PreferredName": {
+            "dbType": "VARCHAR(50)",
+            "nullable": false
+          },
+          "Revenue": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Profit": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Orders": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Customers": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "RevenueRank": {
+            "dbType": "INT",
+            "nullable": false
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_SalesReps",
+            "columns": [
+              "WWIEmployeeID"
+            ]
+          }
+        }
+      },
+      "keyFields": [
+        "WWIEmployeeID"
+      ],
+      "mappings": {
+        "WWIEmployeeID": "wwiEmployeeId",
+        "Employee": "employee",
+        "PreferredName": "preferredName",
+        "Revenue": "revenue",
+        "Profit": "profit",
+        "Orders": "orders",
+        "Customers": "customers",
+        "RevenueRank": "revenueRank"
+      }
+    },
+    "TopCustomers": {
+      "source": "app.top_customers",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "WWICustomerID": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Customer": {
+            "dbType": "VARCHAR(100)",
+            "nullable": false
+          },
+          "Category": {
+            "dbType": "VARCHAR(50)",
+            "nullable": false
+          },
+          "BuyingGroup": {
+            "dbType": "VARCHAR(50)",
+            "nullable": false
+          },
+          "Revenue": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Profit": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Orders": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "RevenueRank": {
+            "dbType": "INT",
+            "nullable": false
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_TopCustomers",
+            "columns": [
+              "WWICustomerID"
+            ]
+          }
+        }
+      },
+      "keyFields": [
+        "WWICustomerID"
+      ],
+      "mappings": {
+        "WWICustomerID": "wwiCustomerId",
+        "Customer": "customer",
+        "Category": "category",
+        "BuyingGroup": "buyingGroup",
+        "Revenue": "revenue",
+        "Profit": "profit",
+        "Orders": "orders",
+        "RevenueRank": "revenueRank"
+      }
+    },
+    "TopStockItems": {
+      "source": "app.top_stock_items",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "WWIStockItemID": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "StockItem": {
+            "dbType": "VARCHAR(100)",
+            "nullable": false
+          },
+          "Brand": {
+            "dbType": "VARCHAR(50)",
+            "nullable": false
+          },
+          "Color": {
+            "dbType": "VARCHAR(20)",
+            "nullable": false
+          },
+          "IsChillerStock": {
+            "dbType": "BIT",
+            "nullable": false
+          },
+          "Units": {
+            "dbType": "INT",
+            "nullable": false
+          },
+          "Revenue": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "Profit": {
+            "dbType": "DECIMAL(19,2)",
+            "nullable": false
+          },
+          "UnitsRank": {
+            "dbType": "INT",
+            "nullable": false
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_TopStockItems",
+            "columns": [
+              "WWIStockItemID"
+            ]
+          }
+        }
+      },
+      "keyFields": [
+        "WWIStockItemID"
+      ],
+      "mappings": {
+        "WWIStockItemID": "wwiStockItemId",
+        "StockItem": "stockItem",
+        "Brand": "brand",
+        "Color": "color",
+        "IsChillerStock": "isChillerStock",
+        "Units": "units",
+        "Revenue": "revenue",
+        "Profit": "profit",
+        "UnitsRank": "unitsRank"
+      }
+    }
+  }
+}

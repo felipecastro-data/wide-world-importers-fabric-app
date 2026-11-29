@@ -1,0 +1,1045 @@
+{
+  "source": "wwiwarehouse",
+  "connector": "fabric-warehouse",
+  "connectionString": "5bcnczvrlemehmstod63t3fspa-riwnabm627burgbmgq6kfts4mi.datawarehouse.fabric.microsoft.com",
+  "discoveredAt": "2026-11-29T21:12:42.402Z",
+  "schemas": [
+    {
+      "schemaName": "app",
+      "tables": [
+        {
+          "tableName": "kpi_summary",
+          "columns": [
+            {
+              "columnName": "KpiId",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Revenue",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Profit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Tax",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Units",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Orders",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Customers",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "StockItems",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Salespeople",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "SaleLines",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "FirstSaleDate",
+              "dataType": "date",
+              "isNullable": false,
+              "datePrecision": 0
+            },
+            {
+              "columnName": "LastSaleDate",
+              "dataType": "date",
+              "isNullable": false,
+              "datePrecision": 0
+            },
+            {
+              "columnName": "RefreshedAt",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 0
+            }
+          ],
+          "primaryKeyColumns": [
+            "KpiId"
+          ]
+        },
+        {
+          "tableName": "sales_by_segment",
+          "columns": [
+            {
+              "columnName": "SegmentType",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "Segment",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Revenue",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Profit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Customers",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            }
+          ],
+          "primaryKeyColumns": [
+            "SegmentType",
+            "Segment"
+          ]
+        },
+        {
+          "tableName": "sales_by_state",
+          "columns": [
+            {
+              "columnName": "StateProvince",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "Country",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 60
+            },
+            {
+              "columnName": "SalesTerritory",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Revenue",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Profit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Units",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Customers",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            }
+          ],
+          "primaryKeyColumns": [
+            "StateProvince"
+          ]
+        },
+        {
+          "tableName": "sales_daily",
+          "columns": [
+            {
+              "columnName": "SaleDate",
+              "dataType": "date",
+              "isNullable": false,
+              "datePrecision": 0
+            },
+            {
+              "columnName": "Revenue",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Profit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Units",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Orders",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            }
+          ],
+          "primaryKeyColumns": [
+            "SaleDate"
+          ]
+        },
+        {
+          "tableName": "salespeople",
+          "columns": [
+            {
+              "columnName": "WWIEmployeeID",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Employee",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "PreferredName",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Revenue",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Profit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Orders",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Customers",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "RevenueRank",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            }
+          ],
+          "primaryKeyColumns": [
+            "WWIEmployeeID"
+          ]
+        },
+        {
+          "tableName": "top_customers",
+          "columns": [
+            {
+              "columnName": "WWICustomerID",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Customer",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "Category",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "BuyingGroup",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Revenue",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Profit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Orders",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "RevenueRank",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            }
+          ],
+          "primaryKeyColumns": [
+            "WWICustomerID"
+          ]
+        },
+        {
+          "tableName": "top_stock_items",
+          "columns": [
+            {
+              "columnName": "WWIStockItemID",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "StockItem",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "Brand",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Color",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "IsChillerStock",
+              "dataType": "bit",
+              "isNullable": false
+            },
+            {
+              "columnName": "Units",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Revenue",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "Profit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 2
+            },
+            {
+              "columnName": "UnitsRank",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            }
+          ],
+          "primaryKeyColumns": [
+            "WWIStockItemID"
+          ]
+        }
+      ]
+    },
+    {
+      "schemaName": "dbo",
+      "tables": [
+        {
+          "tableName": "dimension_city",
+          "columns": [
+            {
+              "columnName": "CityKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "WWICityID",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "City",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "StateProvince",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "Country",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 60
+            },
+            {
+              "columnName": "Continent",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 30
+            },
+            {
+              "columnName": "SalesTerritory",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Region",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 30
+            },
+            {
+              "columnName": "Subregion",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 30
+            },
+            {
+              "columnName": "Location",
+              "dataType": "varchar",
+              "isNullable": true,
+              "maxLength": 100
+            },
+            {
+              "columnName": "LatestRecordedPopulation",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "ValidFrom",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "ValidTo",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "LineageKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "tableName": "dimension_customer",
+          "columns": [
+            {
+              "columnName": "CustomerKey",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "WWICustomerID",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "Customer",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "BillToCustomer",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "Category",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "BuyingGroup",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "PrimaryContact",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "PostalCode",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 10
+            },
+            {
+              "columnName": "ValidFrom",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "ValidTo",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "LineageKey",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "tableName": "dimension_date",
+          "columns": [
+            {
+              "columnName": "Date",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "DayNumber",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Day",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 10
+            },
+            {
+              "columnName": "Month",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 10
+            },
+            {
+              "columnName": "ShortMonth",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 3
+            },
+            {
+              "columnName": "CalendarMonthNumber",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "CalendarMonthLabel",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "CalendarYear",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "CalendarYearLabel",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 10
+            },
+            {
+              "columnName": "FiscalMonthNumber",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "FiscalMonthLabel",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "FiscalYear",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "FiscalYearLabel",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 10
+            },
+            {
+              "columnName": "ISOWeekNumber",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "tableName": "dimension_employee",
+          "columns": [
+            {
+              "columnName": "EmployeeKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "WWIEmployeeID",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Employee",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "PreferredName",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "IsSalesperson",
+              "dataType": "bit",
+              "isNullable": false
+            },
+            {
+              "columnName": "Photo",
+              "dataType": "varbinary",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "ValidFrom",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "ValidTo",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "LineageKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "tableName": "dimension_stock_item",
+          "columns": [
+            {
+              "columnName": "StockItemKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "WWIStockItemID",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "StockItem",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "Color",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "SellingPackage",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "BuyingPackage",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Brand",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Size",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "LeadTimeDays",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "QuantityPerOuter",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "IsChillerStock",
+              "dataType": "bit",
+              "isNullable": false
+            },
+            {
+              "columnName": "Barcode",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "TaxRate",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 3
+            },
+            {
+              "columnName": "UnitPrice",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "RecommendedRetailPrice",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "TypicalWeightPerUnit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 3
+            },
+            {
+              "columnName": "Photo",
+              "dataType": "varbinary",
+              "isNullable": true,
+              "maxLength": 8000
+            },
+            {
+              "columnName": "ValidFrom",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "ValidTo",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "LineageKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "tableName": "fact_sale",
+          "columns": [
+            {
+              "columnName": "SaleKey",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0
+            },
+            {
+              "columnName": "CityKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "CustomerKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "BillToCustomerKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "StockItemKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "InvoiceDateKey",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "DeliveryDateKey",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "SalespersonKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "WWIInvoiceID",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "Description",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 2000
+            },
+            {
+              "columnName": "Package",
+              "dataType": "varchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "Quantity",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "UnitPrice",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "TaxRate",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 3
+            },
+            {
+              "columnName": "TotalExcludingTax",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "TaxAmount",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "Profit",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "TotalIncludingTax",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 18,
+              "scale": 2
+            },
+            {
+              "columnName": "TotalDryItems",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "TotalChillerItems",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            },
+            {
+              "columnName": "LineageKey",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

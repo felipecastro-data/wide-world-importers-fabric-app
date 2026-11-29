@@ -1,0 +1,250 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Bridged tokens — kept in `@theme static` so the CSS vars are always
+   emitted, not tree-shaken when no Tailwind utility consumes them.
+   Required because <VegaVisual> and <DataGrid> read these at runtime via
+   `useCssTheme()` and project them into a JS theme object (Vega's SVG output
+   cannot resolve `var()` references). */
+@theme static {
+  --color-brand: #0a84c6; /* bar/area fills, button-like brand surfaces */
+  --color-brand-foreground: #0a6fa8; /* line/point marks, branded text & emphasis */
+  --color-hover: #e3f1fa; /* row/cell hover surface in DataGrid + visuals */
+}
+
+@theme {
+  /* Color tokens — light theme
+     Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
+     Each token has a -foreground pair for text on that surface. */
+  --color-background: #eaf4fb; /* page background (ocean mist) */
+  --color-foreground: #0b2540; /* default text (deep navy) */
+
+  --color-card: rgb(255 255 255 / 0.62); /* frosted glass card surfaces */
+  --color-card-foreground: #0b2540;
+
+  --color-popover: #ffffff; /* popover/dropdown surfaces */
+  --color-popover-foreground: #0b2540;
+
+  --color-primary: #0a78b8; /* primary actions & buttons */
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: rgb(255 255 255 / 0.7); /* secondary actions */
+  --color-secondary-foreground: #0b2540;
+
+  --color-muted: #dcebf5; /* subtle backgrounds, tracks */
+  --color-muted-foreground: #46627a; /* subdued text */
+
+  --color-accent: #d3ecfa; /* accent highlights */
+  --color-accent-foreground: #0b2540;
+
+  --color-destructive: #c50f1f; /* errors & destructive actions */
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: rgb(10 60 100 / 0.12); /* default border */
+  --color-input: rgb(10 60 100 / 0.18); /* input field borders */
+  --color-ring: #0a78b8; /* focus rings */
+
+  /* Dashboard palette */
+  --color-chart-1: #0a84c6; /* ocean — revenue */
+  --color-chart-2: #14b8a6; /* teal — profit */
+  --color-chart-3: #6d7cf0; /* periwinkle */
+  --color-chart-4: #f2a516; /* amber */
+  --color-chart-5: #ee6a67; /* coral */
+  --color-positive: #0f9b78;
+  --color-glass-border: rgb(255 255 255 / 0.75);
+  --color-glow-1: rgb(56 189 248 / 0.35);
+  --color-glow-2: rgb(20 184 166 / 0.25);
+  --color-glow-3: rgb(109 124 240 / 0.22);
+
+  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 18px 40px -18px rgb(10 60 100 / 0.28);
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-4xl: 24px;
+  --radius-5xl: 32px;
+  --radius-6xl: 40px;
+  --radius-full: 9999px;
+  --radius: 16px;
+
+  /* Spacing — 4px grid; use only these tokens, no interpolation. *-nudge = base − 2px.
+     Usage: p-*, m-*, gap-* (e.g. p-400 gap-300) */
+  --spacing-none: 0;
+  --spacing-100-nudge: 2px;
+  --spacing-100: 4px;
+  --spacing-200-nudge: 6px;
+  --spacing-200: 8px;
+  --spacing-300-nudge: 10px;
+  --spacing-300: 12px;
+  --spacing-400: 16px;
+  --spacing-500: 20px;
+  --spacing-600: 24px;
+  --spacing-700: 28px;
+  --spacing-800: 32px;
+
+  /* Font Sizes — 100-based scale 
+     Usage: text-* (e.g. text-300, text-hero-900) */
+  --text-100: 10px;
+  --text-200: 12px;
+  --text-300: 14px;
+  --text-400: 16px;
+  --text-500: 20px;
+  --text-600: 24px;
+  --text-hero-700: 28px;
+  --text-hero-800: 32px;
+  --text-hero-900: 40px;
+  --text-hero-1000: 68px;
+
+  /* Line Heights — paired with font sizes
+     Usage: leading-* (e.g. leading-300) */
+  --leading-100: 14px;
+  --leading-200: 16px;
+  --leading-300: 20px;
+  --leading-400: 22px;
+  --leading-500: 28px;
+  --leading-600: 32px;
+  --leading-hero-700: 36px;
+  --leading-hero-800: 40px;
+  --leading-hero-900: 52px;
+  --leading-hero-1000: 92px;
+
+  /* Font Weights
+     Usage: font-* (e.g. font-semibold) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Families
+     Usage: font-* (e.g. font-heading, font-base) */
+  --font-heading:
+    'Sora', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; /* headings, titles, display text */
+  --font-base:
+    'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; /* body text, labels, UI controls */
+  --font-monospace:
+    Consolas, 'Courier New', Courier, monospace; /* code, pre-formatted text */
+  --font-numeric:
+    'Sora', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; /* KPI values, numeric displays */
+
+  /* Icon Sizes — 100-based scale
+     Usage: icon-size-* custom utility (e.g. icon-size-200) */
+  --icon-size-100: 12px;
+  --icon-size-200: 16px;
+  --icon-size-300: 20px;
+  --icon-size-400: 24px;
+  --icon-size-500: 28px;
+  --icon-size-600: 32px;
+  --icon-size-700: 48px;
+}
+
+@utility icon-size-* {
+  width: --value(--icon-size-*);
+  height: --value(--icon-size-*);
+}
+
+@layer base {
+  .dark {
+    /* Color tokens — dark theme */
+    --color-background: #051522;
+    --color-foreground: #e4f1fb;
+
+    --color-card: rgb(14 42 66 / 0.55);
+    --color-card-foreground: #e4f1fb;
+
+    --color-popover: #0b2236;
+    --color-popover-foreground: #e4f1fb;
+
+    --color-primary: #38a9e8;
+    --color-primary-foreground: #04131f;
+
+    --color-secondary: rgb(14 42 66 / 0.8);
+    --color-secondary-foreground: #e4f1fb;
+
+    --color-muted: #0f2c44;
+    --color-muted-foreground: #92b3cc;
+
+    --color-accent: #133650;
+    --color-accent-foreground: #e4f1fb;
+
+    --color-destructive: #f0616d;
+    --color-destructive-foreground: #04131f;
+
+    --color-border: rgb(160 210 255 / 0.14);
+    --color-input: rgb(160 210 255 / 0.22);
+    --color-ring: #38a9e8;
+
+    --color-brand: #38a9e8;
+    --color-brand-foreground: #6cc4f5;
+    --color-hover: #133650;
+
+    --color-chart-1: #38a9e8;
+    --color-chart-2: #2dd4bf;
+    --color-chart-3: #8b97ff;
+    --color-chart-4: #fbbf24;
+    --color-chart-5: #fb7f7b;
+    --color-positive: #34d399;
+    --color-glass-border: rgb(160 210 255 / 0.16);
+    --color-glow-1: rgb(14 116 194 / 0.35);
+    --color-glow-2: rgb(13 148 136 / 0.22);
+    --color-glow-3: rgb(79 70 229 / 0.2);
+    --shadow-glass: 0 1px 0 rgb(160 210 255 / 0.08) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* ---- WWI dashboard: frosted glass, ocean backdrop, motion ---- */
+@utility glass {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.ocean-backdrop {
+  background:
+    radial-gradient(1100px 620px at 8% -12%, var(--color-glow-1), transparent 60%),
+    radial-gradient(900px 560px at 105% 4%, var(--color-glow-2), transparent 58%),
+    radial-gradient(800px 600px at 50% 110%, var(--color-glow-3), transparent 60%),
+    var(--color-background);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: orb-drift 22s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes orb-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(60px, 40px, 0) scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none; }
+}
+
+select, input, textarea, button { font-family: inherit; }

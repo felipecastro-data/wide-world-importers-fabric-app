@@ -1,0 +1,36 @@
+id: wwi-app
+name: WWI_App
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+  data:
+    enabled: false
+    path: packages/data
+    buildCommand: npm run build
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+connectors:
+  - name: wwiwarehouse
+    type: fabric-warehouse
+    config:
+      workspaceId: 05d02c8a-d79e-48c3-982c-343ca2ce5c62
+      itemId: b15ece1f-43bb-4998-b879-0268e7c0b414
+    auth:
+      type: application
+    operations:
+      - name: read

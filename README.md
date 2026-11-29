@@ -9,7 +9,8 @@ Production-grade Microsoft Fabric project on the **Wide World Importers** sample
 | Path | Content |
 |---|---|
 | `fabric/` | Fabric items synced from the `WWI Analytics [DEV]` workspace (Git integration) |
-| `sql/` | T-SQL to create, load (COPY INTO from Microsoft's public WWI parquet) and verify `WWI_Warehouse` |
+| `sql/` | T-SQL to create, load (COPY INTO from Microsoft's public WWI parquet) and verify `WWI_Warehouse`, plus the dashboard's `app.*` serving tables (`04_app_serving_tables.sql`) |
+| `WWI_App/` | Fabric App (Rayfin, React + Vite) sales dashboard |
 | `tests/` | Unit tests for the Claude data agent's read-only SQL guard |
 | `docs/adr/` | Architecture Decision Records |
 | `docs/images/` | Screenshots used in this README |
@@ -110,3 +111,49 @@ Setup in Fabric and Azure:
 ![Secret anthropic-api-key stored in Key Vault](docs/images/agent-keyvault-secret.png)
 
 ![new_user_fabric gets read-only Key Vault Secrets User](docs/images/agent-keyvault-role-fabric.png)
+
+## Fabric App dashboard
+
+**Sales Command Center** is a Fabric App (preview): a React + Vite app built with Rayfin, hosted by Fabric, with Fabric sign-in. It reads seven small `app.*` serving tables in `WWI_Warehouse` through a read-only GraphQL connector, so a page load reads about 450 pre-aggregated rows instead of scanning 50M sales lines. The charts are hand-written SVG with framer-motion, with light and dark themes ([ADR-0005](docs/adr/0005-fabric-app-dashboard.md), source in [`WWI_App/`](WWI_App/)).
+
+![Sales Command Center on live DEV data](docs/images/app-dashboard-live.png)
+
+![Scrolling the dashboard: map, territories, customers, stock items, salespeople](docs/images/app-dashboard-demo.gif)
+
+The serving tables are filled on demand, never on a schedule:
+
+```sql
+EXEC app.usp_refresh_serving_tables;   -- sql/04_app_serving_tables.sql
+```
+
+![Serving tables refreshed in DEV](docs/images/app-serving-tables.png)
+
+### One app per stage
+
+The warehouse's `app` schema goes through the pipeline. The app itself doesn't: a pipeline copy keeps the DEV warehouse link (its connector names DEV's warehouse IDs), and Fabric refused to re-point it. Here the pipeline-made STG app shows DEV's 21:10 UTC snapshot while STG's tables were still empty:
+
+![Pipeline copy in STG still reading DEV](docs/images/app-stg-reads-dev.png)
+
+So each stage gets its own app item, deployed by the Rayfin CLI with that stage's warehouse IDs (`WWI_WH_WORKSPACE_ID`, `WWI_WH_ITEM_ID`):
+
+| Stage | App item | Reads |
+|---|---|---|
+| DEV | `wwi-app` | DEV `WWI_Warehouse` |
+| STG | `wwi-app-stg` | STG `WWI_Warehouse` |
+| PROD | `wwi-app-prod` | PROD `WWI_Warehouse` |
+
+`wwi-app-stg` shows STG's own refresh time (22:36 UTC), which proves the link:
+
+![wwi-app-stg reading the STG warehouse (dark theme)](docs/images/app-stg-reads-stg-dark.png)
+
+![STG workspace with wwi-app-stg](docs/images/app-stg-workspace-items.png)
+
+![Warehouse app schema deployed to Test](docs/images/app-pipeline-deployed-test.png)
+
+![PROD serving tables refreshed](docs/images/app-prod-serving-tables.png)
+
+`wwi-app-prod` shows PROD's 23:01 UTC refresh, so PROD reads PROD too:
+
+![wwi-app-prod reading the PROD warehouse](docs/images/app-prod-reads-prod.png)
+
+![PROD workspace: only wwi-app-prod, no pipeline copy](docs/images/app-prod-workspace-items.png)

@@ -13,6 +13,8 @@ services:
       - http://localhost:5173
       - http://127.0.0.1:5173
       - https://clean-edge-1bf49cc099-westus.webapp.fabricapps.net
+      - https://hasty-lotus-6d46a28a88-westus.webapp.fabricapps.net
+      - https://real-lotus-420db8c520-westus.webapp.fabricapps.net
   data:
     enabled: false
     path: packages/data
@@ -34,8 +36,8 @@ connectors:
   - name: wwiwarehouse
     type: fabric-warehouse
     config:
-      workspaceId: 05d02c8a-d79e-48c3-982c-343ca2ce5c62
-      itemId: b15ece1f-43bb-4998-b879-0268e7c0b414
+      workspaceId: ${WWI_WH_WORKSPACE_ID:-05d02c8a-d79e-48c3-982c-343ca2ce5c62}
+      itemId: ${WWI_WH_ITEM_ID:-b15ece1f-43bb-4998-b879-0268e7c0b414}
     auth:
       type: application
     operations:

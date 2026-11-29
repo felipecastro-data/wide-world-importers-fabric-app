@@ -1,9 +1,11 @@
 import { entity, decimal, int, text } from '@microsoft/rayfin-core';
 import { Source } from '@microsoft/rayfin-connectors';
 
-/** Serving table app.salespeople (filled by app.usp_refresh_serving_tables). */
+/** Serving table app.salespeople (filled by app.usp_refresh_serving_tables).
+ *  Named SalesRep, not Salespeople: the client and the GraphQL API pluralize
+ *  "Salespeople" differently, so its query field was not found. */
 @entity()
-export class Salespeople extends Source({ schema: 'app', table: 'salespeople', primaryKey: ['wwiEmployeeId'] }) {
+export class SalesRep extends Source({ schema: 'app', table: 'salespeople', primaryKey: ['wwiEmployeeId'] }) {
   @int({ column: 'WWIEmployeeID' }) wwiEmployeeId!: number;
   @text({ column: 'Employee', max: 50 }) employee!: string;
   @text({ column: 'PreferredName', max: 50 }) preferredName!: string;

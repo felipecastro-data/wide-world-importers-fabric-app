@@ -11,6 +11,8 @@ services:
       enabled: false
     allowedRedirectUris:
       - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://clean-edge-1bf49cc099-westus.webapp.fabricapps.net
   data:
     enabled: false
     path: packages/data
@@ -24,6 +26,10 @@ services:
     assetAccess: protected
     embedded:
       only: false
+  storage:
+    enabled: false
+  functions:
+    enabled: false
 connectors:
   - name: wwiwarehouse
     type: fabric-warehouse

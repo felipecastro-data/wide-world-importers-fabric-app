@@ -92,7 +92,7 @@ export async function loadDashboard(): Promise<DashboardData> {
       .orderBy({ revenueRank: 'asc' }).first(10).execute(),
     w.TopStockItems.select(['wwiStockItemId', 'stockItem', 'brand', 'color', 'isChillerStock', 'units', 'revenue', 'profit', 'unitsRank'])
       .orderBy({ unitsRank: 'asc' }).first(15).execute(),
-    w.Salespeople.select(['wwiEmployeeId', 'employee', 'preferredName', 'revenue', 'profit', 'orders', 'customers', 'revenueRank'])
+    w.SalesRep.select(['wwiEmployeeId', 'employee', 'preferredName', 'revenue', 'profit', 'orders', 'customers', 'revenueRank'])
       .orderBy({ revenueRank: 'asc' }).first(50).execute(),
   ]);
 

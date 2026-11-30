@@ -1,8 +1,23 @@
-# wwi-fabric-sql
+# Wide World Importers on Microsoft Fabric
 
-Production-grade Microsoft Fabric project on the **Wide World Importers** sample: Fabric Warehouse, CI/CD (Dev → Staging → Prod), Ontology, Data Agent and a Fabric App dashboard.
+A production-style Microsoft Fabric project built on the **Wide World Importers** sample (50,150,843 sales lines). It includes a Fabric Warehouse, CI/CD from Dev through Staging to Prod, a **Fabric IQ Ontology**, a **Claude text-to-SQL agent** and a **Fabric App** dashboard with that agent built in.
 
-> 🚧 Work in progress. Full documentation, metrics and screenshots are added at the end of the project.
+> 🚧 Work in progress. Final metrics and certifications come in the last phase.
+
+## Highlights
+
+| | Feature | What it shows |
+|---|---|---|
+| 🧠 | **[Ontology](#ontology)** | `WWI_Ontology` (Fabric IQ, preview) gives the warehouse business meaning: 5 entity types, 4 bound relationships, descriptions and synonyms. It reads live from the warehouse, is versioned in Git as TMDL, and rebinds to each stage's warehouse automatically. |
+| 💬 | **[Embedded agent](#ask-wwi-the-agent-inside-the-app)** | "Ask WWI" chat in the dashboard. Claude Haiku 5.5 writes read-only T-SQL, a server-side Rayfin function runs it on the stage's warehouse, and the answer shows its SQL, tokens and cost. It costs about $0.0006 per question. |
+| 📊 | **[Fabric App](#fabric-app-dashboard)** | **Sales Command Center**: a React + Vite app hosted by Fabric with Fabric sign-in. It has animated KPI tiles, a trend chart, a margin gauge, a state map and rankings, reads from `app.*` serving tables, and comes in light and dark themes. |
+| 🚀 | **[CI/CD](#deployment-pipeline)** | Git-connected DEV, plus a deployment pipeline to STG and PROD. The app is deployed per stage by the Rayfin CLI, and every feature is proven in all three stages. |
+
+![Ask WWI answering inside the Sales Command Center (PROD)](docs/images/chat-prod-answer.png)
+
+![The WWI ontology: Sale linked to Customer, City, StockItem and Employee](docs/images/ontology-full-graph.png)
+
+Design decisions live in [`docs/adr/`](docs/adr/): workspaces, deployment, ontology, the Claude agent, the Fabric App, and the embedded chat agent.
 
 ## Layout
 
@@ -10,8 +25,8 @@ Production-grade Microsoft Fabric project on the **Wide World Importers** sample
 |---|---|
 | `fabric/` | Fabric items synced from the `WWI Analytics [DEV]` workspace (Git integration) |
 | `sql/` | T-SQL to create, load (COPY INTO from Microsoft's public WWI parquet) and verify `WWI_Warehouse`, plus the dashboard's `app.*` serving tables (`04_app_serving_tables.sql`) |
-| `WWI_App/` | Fabric App (Rayfin, React + Vite) sales dashboard |
-| `tests/` | Unit tests for the Claude data agent's read-only SQL guard |
+| `WWI_App/` | Fabric App (Rayfin, React + Vite): the dashboard and chat panel in `packages/frontend`, and the `askWwi` agent function in `packages/functions` |
+| `tests/` | Unit tests for the Phase 5 agent's read-only SQL guard (the app's TypeScript port is tested in `WWI_App/packages/functions/test/`) |
 | `docs/adr/` | Architecture Decision Records |
 | `docs/images/` | Screenshots used in this README |
 
@@ -33,7 +48,7 @@ Production-grade Microsoft Fabric project on the **Wide World Importers** sample
 
 ## Ontology
 
-`WWI_Ontology` (Fabric IQ Ontology, preview) puts a business layer over `WWI_Warehouse` for the Data Agent. It has 5 entity types (Customer, City, StockItem, Employee, Sale), each bound directly to a warehouse table. Sale has 4 bound relationships: `soldTo`, `deliveredTo`, `contains` and `soldBy`. Every entity type has a description and synonyms. The ontology copies no data and reads live from the warehouse ([ADR-0003](docs/adr/0003-ontology-design.md)).
+`WWI_Ontology` (Fabric IQ Ontology, preview) puts a business layer over `WWI_Warehouse`. It's ready to be a Fabric Data Agent source once the workspace is on paid capacity. It has 5 entity types (Customer, City, StockItem, Employee, Sale), each bound directly to a warehouse table. Sale has 4 bound relationships: `soldTo`, `deliveredTo`, `contains` and `soldBy`. Every entity type has a description and synonyms. The ontology copies no data and reads live from the warehouse ([ADR-0003](docs/adr/0003-ontology-design.md)).
 
 ![Full ontology: Sale linked to Customer, City, StockItem and Employee](docs/images/ontology-full-graph.png)
 
@@ -157,3 +172,40 @@ So each stage gets its own app item, deployed by the Rayfin CLI with that stage'
 ![wwi-app-prod reading the PROD warehouse](docs/images/app-prod-reads-prod.png)
 
 ![PROD workspace: only wwi-app-prod, no pipeline copy](docs/images/app-prod-workspace-items.png)
+
+## Ask WWI: the agent inside the app
+
+The dashboard has a floating **Ask WWI** button. It opens a chat where you ask questions in plain English, including follow-ups. The Phase 5 agent was ported to a **Rayfin function** (`askWwi`) that runs server-side in the app item ([ADR-0006](docs/adr/0006-embedded-chat-agent.md), source in [`function_app.ts`](WWI_App/packages/functions/src/function_app.ts)):
+
+```text
+browser ──invoke──▶ askWwi (Rayfin function, app identity)
+                     ├─▶ Claude Haiku 5.5  (key = Rayfin secret, never in the browser)
+                     └─▶ WWI_Warehouse     (read-only SQL guard, max 50 rows)
+```
+
+- **Stage-aware with no settings.** The function reads its own workspace ID from its backend URL and queries that stage's warehouse.
+- **Safe by design.** One read-only `SELECT` per query, no comments or second statements, and streaming that cancels after 50 rows. The browser only ever sees a bounded result: the answer, the SQL, row counts and token cost.
+- **Transparent.** Each answer has a fold-out with the SQL Claude ran and what it cost.
+
+![Ask WWI in DEV: top 5 customers by profit](docs/images/chat-dev-answer.png)
+
+![Ask WWI in STG, answering from the STG warehouse (22:36 snapshot)](docs/images/chat-stg-answer.png)
+
+![Ask WWI in PROD, answering from the PROD warehouse (23:01 snapshot)](docs/images/chat-prod-answer.png)
+
+Token use, as shown under each answer:
+
+| Stage | Question | SQL queries | Tokens | Cost (USD) |
+|---|---|---|---|---|
+| DEV | Which sales territory has the best margin? | 1 | 3,989 | $0.000566 |
+| DEV | Which 5 customers generated the most profit? | 1 | 4,259 | $0.000698 |
+| STG | Which 5 customers generated the most profit? | 1 | 3,736 | $0.000542 |
+| PROD | Which 3 stock items sold the most units? | 1 | 3,577 | $0.000476 |
+
+The answers match the dashboard and the Phase 5 agent. The Mideast margin (53.04%) matches the territory ranking, and Wingtip Toys (Sarversville, PA) is top by profit at $336,557,655 in every stage.
+
+Each stage's app item holds its own copy of the key, set once after the first deploy:
+
+```bash
+pbpaste | npx rayfin secret set ANTHROPIC_API_KEY --stdin   # run from WWI_App/ after rayfin up
+```

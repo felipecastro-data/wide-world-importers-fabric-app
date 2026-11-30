@@ -61,4 +61,4 @@ Then check that `generate[]` reports `wwiwarehouse: success`. An overall `"statu
 - **Run Rayfin network commands from a normal terminal.** In this project's sandboxed shell, Node failed to resolve the warehouse's SQL host (`ENOTFOUND`).
 - **The bundle is 582 KB (174 KB gzipped).** That's fine for an internal dashboard, and code-splitting is the next step if it grows.
 - **Data caveat.** Invoice numbers repeat in this 50M-row sample, so "Orders" is 910 and the average order is $39.8M. The dashboard shows the warehouse as it is.
-- **Not covered:** the Claude agent inside the app (Phase 7), automated browser tests of the hosted app, and Fabric variable libraries, which Rayfin's connector config can't read yet.
+- **Not covered:** the Claude agent inside the app (done in Phase 7, see [ADR-0006](0006-embedded-chat-agent.md)), automated browser tests of the hosted app, and Fabric variable libraries, which Rayfin's connector config can't read yet.

@@ -9,6 +9,8 @@ services:
     allowedRedirectUris:
     - http://localhost:5173
     - http://127.0.0.1:5173
+    - https://hasty-lotus-6d46a28a88-westus.webapp.fabricapps.net
+    - https://real-lotus-420db8c520-westus.webapp.fabricapps.net
     enabled: true
   data:
     dialect: ''
@@ -23,7 +25,9 @@ services:
       only: false
     enabled: true
   functions:
-    enabled: false
+    auth:
+      type: application
+    enabled: true
 connectors:
   wwiwarehouse:
     connector: fabric-warehouse
@@ -34,3 +38,5 @@ connectors:
     config:
       workspaceId: 05d02c8a-d79e-48c3-982c-343ca2ce5c62
       itemId: b15ece1f-43bb-4998-b879-0268e7c0b414
+secrets:
+- name: ANTHROPIC_API_KEY

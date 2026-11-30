@@ -17,6 +17,19 @@ A production-style Microsoft Fabric project built on the **Wide World Importers*
 
 ![The WWI ontology: Sale linked to Customer, City, StockItem and Employee](docs/images/ontology-full-graph.png)
 
+### By the numbers
+
+| Metric | Value |
+|---|---|
+| Sales lines in the warehouse | **50,150,843** (revenue $36.19B, profit $17.98B) |
+| Stages, each proven live | **3**: DEV → STG → PROD |
+| Ontology | **5** entity types, **4** bound relationships |
+| Dashboard serving tables | **7** `app.*` tables, refreshed on demand |
+| Agent answers tested across stages | **7**: 3 from the Data agent function, 4 from the embedded chat |
+| Average cost per chat answer | **$0.00057** (about 3,900 tokens, 1 SQL query) |
+| Frontend tests | **62** Vitest tests, plus SQL-guard tests in TypeScript and Python |
+| Architecture decision records | **6** |
+
 Design decisions live in [`docs/adr/`](docs/adr/): workspaces, deployment, ontology, the Claude agent, the Fabric App, and the embedded chat agent.
 
 ## Layout

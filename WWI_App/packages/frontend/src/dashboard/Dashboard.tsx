@@ -18,6 +18,7 @@ import { useMemo, useState } from 'react';
 import { useTheme } from '@/hooks/theme.context';
 import { cn } from '@/lib/utils';
 
+import { ChatPanel } from './ChatPanel';
 import { Donut, Gauge, Sparkline, TrendChart } from './charts';
 import { useDashboard, type DashboardData } from './data';
 import { rise, stagger } from './motion';
@@ -69,6 +70,7 @@ export function Dashboard() {
           refreshed only on demand by <code>app.usp_refresh_serving_tables</code>
         </footer>
       </div>
+      <ChatPanel />
     </div>
   );
 }

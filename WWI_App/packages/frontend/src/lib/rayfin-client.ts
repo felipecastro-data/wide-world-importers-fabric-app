@@ -8,7 +8,9 @@
 import { RayfinClient, resolveRayfinConfig } from '@microsoft/rayfin-client';
 import { browserSession } from '@microsoft/rayfin-auth';
 import { dataService } from '@microsoft/rayfin-data';
+import { functionsService } from '@microsoft/rayfin-functions';
 import { connectorsService } from '@microsoft/rayfin-connectors';
+import type { AppFunctionsSchema } from '@rayfin-app/functions/types';
 import type { UniversalAppSchema } from '@rayfin-app/shared';
 import {
   connectorConfigs,
@@ -27,7 +29,7 @@ export class MissingRayfinConfigError extends Error {
   }
 }
 
-/** Returns the app's typed data, auth, and connector client. */
+/** Returns the app's typed data, auth, functions, and connector client. */
 export async function getRayfinClient(): Promise<AppClient> {
   if (!_client) {
     _client = resolveClient().catch((error) => {
@@ -74,6 +76,7 @@ function createClient(config: {
     auth: browserSession({ storage: true }),
     services: {
       data: dataService<UniversalAppSchema>(),
+      functions: functionsService<AppFunctionsSchema>(),
       connectors: connectorsService<AppConnectorsSchema>({
         configs: connectorConfigs,
         runtime: connectorRuntimes,

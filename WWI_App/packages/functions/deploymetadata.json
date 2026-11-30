@@ -1,0 +1,62 @@
+{
+  "runtime": "TypeScript",
+  "functionsMetadata": [
+    {
+      "name": "askWwi",
+      "scriptFile": "src/function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "askWwi"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        },
+        {
+          "name": "__generic_Sql",
+          "direction": "in",
+          "type": "FabricItem",
+          "alias": "",
+          "audienceType": "Sql"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "Promise<AskWwiResult>",
+        "fabricFunctionParameters": [
+          {
+            "name": "ctx",
+            "dataType": "RayfinContext<Record<string, unknown>, AudienceType.Sql>",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "question",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "history",
+            "dataType": "ChatTurn[]",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func(\n  'askWwi',\n  async (\n    ctx: RayfinContext<Record<string, unknown>, AudienceType.Sql>,\n    question: string,\n    history: ChatTurn[],\n  ): Promise<AskWwiResult> => {\n    const q = typeof question === 'string' ? question.trim() : '';\n    if (!q || q.length > MAX_QUESTION_CHARS) {\n      return fail('INVALID_INPUT', `Ask a question between 1 and ${MAX_QUESTION_CHARS} characters.`);\n    }\n    const turns = parseHistory(history);\n    if (!turns) return fail('INVALID_INPUT', 'The chat history is not valid.');\n\n    const workspaceId = /\\/workspaces\\/([0-9a-f-]{36})\\//i.exec(ctx.baseUrl)?.[1]?.toLowerCase();\n    const warehouse = workspaceId ? WAREHOUSES[workspaceId] : undefined;\n    if (!warehouse) return fail('UNKNOWN_STAGE', 'This app is not mapped to a WWI warehouse.');\n\n    let apiKey: string;\n    try {\n      apiKey = ctx.Secrets.ANTHROPIC_API_KEY;\n      if (!apiKey) throw new Error('empty');\n    } catch {\n      return fail('SECRET_NOT_CONFIGURED', 'The chat service credential is not configured.');\n    }\n\n    const messages: Message[] = [];\n    for (const t of turns) {\n      messages.push({ role: 'user', content: t.question }, { role: 'assistant', content: t.answer });\n    }\n    messages.push({ role: 'user', content: q });\n\n    const queries: QueryLog[] = [];\n    const usage = { inputTokens: 0, outputTokens: 0, modelCalls: 0, estimatedCostUsd: 0 };\n    let pool: sql.ConnectionPool | undefined;\n    let answer = 'I ran out of steps before finding an answer. Try a more specific question.';\n\n    try {\n      for (let call = 0; call < MAX_MODEL_CALLS; call++) {\n        const response = await callClaude(apiKey, messages);\n        usage.modelCalls += 1;\n        usage.inputTokens += response.usage.input_tokens;\n        usage.outputTokens += response.usage.output_tokens;\n\n        if (response.stop_reason === 'refusal') {\n          answer = \"Sorry, I can't help with that question.\";\n          break;\n        }\n        const text = response.content\n          .filter((b) => b.type === 'text')\n          .map((b) => b.text ?? '')\n          .join('')\n          .trim();\n        if (response.stop_reason !== 'tool_use') {\n          answer = text || \"I couldn't produce an answer.\";\n          if (response.stop_reason === 'max_tokens') answer += ' (answer cut off)';\n          break;\n        }\n\n        // Keep the whole assistant turn (thinking + tool_use) so the next call sees it unchanged.\n        messages.push({ role: 'assistant', content: response.content });\n        const results: unknown[] = [];\n        for (const block of response.content) {\n          if (block.type !== 'tool_use') continue;\n          const raw = (block.input as { query?: unknown } | undefined)?.query;\n          const entry: QueryLog = { sql: typeof raw === 'string' ? raw : '' };\n          try {\n            const safe = validateSql(entry.sql);\n            if (!pool) {\n              try {\n                pool = await new sql.ConnectionPool({\n                  server: warehouse.server,\n                  database: warehouse.database,\n                  options: { encrypt: true, trustServerCertificate: false },\n                  authentication: {\n                    type: 'azure-active-directory-access-token',\n                    options: { token: ctx.Tokens.Sql },\n                  },\n                  requestTimeout: SQL_TIMEOUT_MS,\n                }).connect();\n              } catch (error) {\n                console.error('Warehouse connection failed', (error as { code?: string }).code);\n                return fail('WAREHOUSE_UNAVAILABLE', 'The warehouse could not be reached.');\n              }\n            }\n            const data = await runQuery(pool, safe);\n            entry.rowCount = data.rows.length;\n            results.push({ type: 'tool_result', tool_use_id: block.id, content: JSON.stringify(data) });\n          } catch (error) {\n            // Rejected or failed query: Claude sees the error and can retry.\n            const message = (error instanceof Error ? error.message : 'Query failed.').slice(0, 300);\n            entry.error = message;\n            results.push({ type: 'tool_result', tool_use_id: block.id, content: `Error: ${message}`, is_error: true });\n          }\n          queries.push(entry);\n        }\n        messages.push({ role: 'user', content: results });\n      }\n    } catch (error) {\n      if (error instanceof ProviderError) {\n        const messagesByCode = {\n          AUTHENTICATION_FAILED: 'The chat service rejected its credential.',\n          PROVIDER_REJECTED: 'The chat service could not answer right now. Try again.',\n          PROVIDER_TIMEOUT: 'The chat service timed out. Try again.',\n        };\n        return fail(error.code, messagesByCode[error.code]);\n      }\n      throw new Error('The chat request failed unexpectedly.');\n    } finally {\n      await pool?.close().catch(() => undefined);\n    }\n\n    usage.estimatedCostUsd = Number(\n      (\n        (usage.inputTokens / 1e6) * PRICE_PER_MTOK.input +\n        (usage.outputTokens / 1e6) * PRICE_PER_MTOK.output\n      ).toFixed(6),\n    );\n    return { ok: true, answer, model: MODEL, queries, usage };\n  },\n  [],\n)",
+      "capabilities": []
+    }
+  ],
+  "packageVersions": {
+    "@microsoft/fabric-user-data-functions": "2.0.1"
+  },
+  "workerCapabilities": [
+    "secrets-endpoint"
+  ]
+}

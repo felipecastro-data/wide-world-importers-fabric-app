@@ -25,7 +25,7 @@ A production-style Microsoft Fabric project built on the **Wide World Importers*
 | Stages, each proven live | **3**: DEV → STG → PROD |
 | Ontology | **5** entity types, **4** bound relationships |
 | Dashboard serving tables | **7** `app.*` tables, refreshed on demand |
-| Agent answers tested across stages | **7**: 3 from the Data agent function, 4 from the embedded chat |
+| Agent answers tested across stages | **8**: 4 from the Data agent function, 4 from the embedded chat |
 | Average cost per chat answer | **$0.00057** (about 3,900 tokens, 1 SQL query) |
 | Frontend tests | **62** Vitest tests, plus SQL-guard tests in TypeScript and Python |
 | Architecture decision records | **6** |

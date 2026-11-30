@@ -2,8 +2,6 @@
 
 A production-style Microsoft Fabric project built on the **Wide World Importers** sample (50,150,843 sales lines). It includes a Fabric Warehouse, CI/CD from Dev through Staging to Prod, a **Fabric IQ Ontology**, a **Claude text-to-SQL agent** and a **Fabric App** dashboard with that agent built in.
 
-> 🚧 Work in progress. Final metrics and certifications come in the last phase.
-
 ## Highlights
 
 | | Feature | What it shows |
@@ -29,6 +27,7 @@ A production-style Microsoft Fabric project built on the **Wide World Importers*
 | Average cost per chat answer | **$0.00057** (about 3,900 tokens, 1 SQL query) |
 | Frontend tests | **62** Vitest tests, plus SQL-guard tests in TypeScript and Python |
 | Architecture decision records | **6** |
+| Schedules or auto-refresh left on | **0** in all 3 stages ([Monitor hub, 2026-11-30](docs/images/monitor-no-wwi-scheduled-jobs.png)) |
 
 Design decisions live in [`docs/adr/`](docs/adr/): workspaces, deployment, ontology, the Claude agent, the Fabric App, and the embedded chat agent.
 

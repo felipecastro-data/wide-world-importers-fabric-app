@@ -222,6 +222,14 @@ Each stage's app item holds its own copy of the key, set once after the first de
 pbpaste | npx rayfin secret set ANTHROPIC_API_KEY --stdin   # run from WWI_App/ after rayfin up
 ```
 
+## Lifecycle
+
+The project ran on a Fabric trial capacity (F64, West US) that ends on 2026-12-11. All screenshots and metrics above were captured before then. Nothing runs on a schedule. Every refresh and deploy was started by hand. After the trial:
+
+- The Anthropic API key `wwi-fabric-agent` is revoked, so the agents can't spend credit.
+- The Azure resource group `rg-wwi-fabric` (Key Vault `kv-wwi-fabric-fc01`) is deleted.
+- The UDF's public endpoint stays as deployed. It requires an Entra sign-in with workspace access and goes offline with the capacity.
+
 ## 🏅 Author & Certifications
 
 **Felipe Castro**

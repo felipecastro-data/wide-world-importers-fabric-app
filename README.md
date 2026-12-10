@@ -2,7 +2,7 @@
 
 A production-style Microsoft Fabric project built on the **Wide World Importers** sample (50,150,843 sales lines). It includes a Fabric Warehouse, CI/CD from Dev through Staging to Prod, a **Fabric IQ Ontology**, a **Claude text-to-SQL agent** and a **Fabric App** dashboard with that agent built in.
 
-▶️ **[Watch the 3-minute demo](docs/video/wwi-demo.mp4)**: the PROD dashboard, three questions to Ask WWI, the ontology graph and the DEV → STG → PROD pipeline (recorded 2026-12-10, no audio).
+▶️ **[Watch the 3-minute demo](docs/video/wwi-demo.mp4)**: the PROD dashboard, three questions to Ask WWI, the ontology graph and the DEV → STG → PROD pipeline (recorded 2026-12-10, narrated with an ElevenLabs voice).
 
 ## Highlights
 
@@ -209,6 +209,7 @@ browser ──invoke──▶ askWwi (Rayfin function, app identity)
 - **Stage-aware with no settings.** The function reads its own workspace ID from its backend URL and queries that stage's warehouse.
 - **Safe by design.** One read-only `SELECT` per query, no comments or second statements, and streaming that cancels after 50 rows. The browser only ever sees a bounded result: the answer, the SQL, row counts and token cost.
 - **Transparent.** Each answer has a fold-out with the SQL Claude ran and what it cost.
+- **Follow-ups keep their evidence.** Each earlier turn is sent back with the SQL behind it, so Claude builds on its own query-backed answers instead of second-guessing them ([ADR-0006](docs/adr/0006-embedded-chat-agent.md)). Live in PROD.
 
 ![Ask WWI in PROD with the generated SQL unfolded](docs/images/chat-prod-sql-expanded.png)
 

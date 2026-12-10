@@ -209,7 +209,7 @@ browser ──invoke──▶ askWwi (Rayfin function, app identity)
 - **Stage-aware with no settings.** The function reads its own workspace ID from its backend URL and queries that stage's warehouse.
 - **Safe by design.** One read-only `SELECT` per query, no comments or second statements, and streaming that cancels after 50 rows. The browser only ever sees a bounded result: the answer, the SQL, row counts and token cost.
 - **Transparent.** Each answer has a fold-out with the SQL Claude ran and what it cost.
-- **Follow-ups keep their evidence.** Each earlier turn is sent back with the SQL behind it, so Claude builds on its own query-backed answers instead of second-guessing them ([ADR-0006](docs/adr/0006-embedded-chat-agent.md)). Live in PROD.
+- **Follow-ups keep their evidence.** Each earlier turn is sent back with the SQL behind it, so Claude builds on its own query-backed answers instead of second-guessing them. The prompt also tells Claude to group by business IDs such as `WWIEmployeeID`, because the dimensions keep history ([ADR-0006](docs/adr/0006-embedded-chat-agent.md)). Verified in PROD with three chained questions: the top salesperson is Jack Potter with $4.78B over 94 orders, matching the dashboard.
 
 ![Ask WWI in PROD with the generated SQL unfolded](docs/images/chat-prod-sql-expanded.png)
 
@@ -238,6 +238,12 @@ Each stage's app item holds its own copy of the key, set once after the first de
 ```bash
 pbpaste | npx rayfin secret set ANTHROPIC_API_KEY --stdin   # run from WWI_App/ after rayfin up
 ```
+
+## Known issues
+
+- **DEV and STG run the earlier `askWwi`.** The follow-up fix (2026-12-10) was deployed to PROD only, a day before the trial ended. In DEV and STG, a follow-up question can doubt and re-run earlier answers.
+- **Cold start.** The first question after a long idle can fail with "Something went wrong reaching the agent". Asking again a few seconds later works.
+- **Sign-in popup.** The app's Sign in button can sit on "Opening sign in…". Reloading the app after signing in to Fabric works.
 
 ## Lifecycle
 

@@ -2,6 +2,8 @@
 
 A production-style Microsoft Fabric project built on the **Wide World Importers** sample (50,150,843 sales lines). It includes a Fabric Warehouse, CI/CD from Dev through Staging to Prod, a **Fabric IQ Ontology**, a **Claude text-to-SQL agent** and a **Fabric App** dashboard with that agent built in.
 
+▶️ **[Watch the 3-minute demo](docs/video/wwi-demo.mp4)**: the PROD dashboard, three questions to Ask WWI, the ontology graph and the DEV → STG → PROD pipeline (recorded 2026-12-10, no audio).
+
 ## Highlights
 
 | | Feature | What it shows |
@@ -23,7 +25,7 @@ A production-style Microsoft Fabric project built on the **Wide World Importers*
 | Stages, each proven live | **3**: DEV → STG → PROD |
 | Ontology | **5** entity types, **4** bound relationships |
 | Dashboard serving tables | **7** `app.*` tables, refreshed on demand |
-| Agent answers tested across stages | **8**: 4 from the Data agent function, 4 from the embedded chat |
+| Agent answers tested across stages | **11**: 4 from the Data agent function, 7 from the embedded chat |
 | Average cost per chat answer | **$0.00057** (about 3,900 tokens, 1 SQL query) |
 | Frontend tests | **62** Vitest tests, plus SQL-guard tests in TypeScript and Python |
 | Architecture decision records | **6** |
@@ -41,6 +43,7 @@ Design decisions live in [`docs/adr/`](docs/adr/): workspaces, deployment, ontol
 | `tests/` | Unit tests for the Phase 5 agent's read-only SQL guard (the app's TypeScript port is tested in `WWI_App/packages/functions/test/`) |
 | `docs/adr/` | Architecture Decision Records |
 | `docs/images/` | Screenshots used in this README |
+| `docs/video/` | The 3-minute demo video (`wwi-demo.mp4`) |
 
 ## Environments
 
@@ -57,6 +60,14 @@ Design decisions live in [`docs/adr/`](docs/adr/): workspaces, deployment, ontol
 ![Deployment pipeline with all three stages deployed](docs/images/deployment-pipeline-stages.png)
 
 ![Deployment history: Test and Production deployments succeeded](docs/images/deployment-pipeline-history.png)
+
+By the end of the project the pipeline had run **8 successful deployments**, four to Test and four to Production:
+
+![Deployment history: 8 successful deployments, 11/25 to 11/29](docs/images/pipeline-deployment-history-final.png)
+
+In Production, the warehouse, ontology and agent function are **Same as source**. The app shows *Not in source* / *Only in source* by design, because each stage has its own app item deployed by the CLI ([One app per stage](#one-app-per-stage)):
+
+![Production stage items compared with Test](docs/images/pipeline-prod-stage-items.png)
 
 ## Ontology
 
@@ -199,6 +210,8 @@ browser ──invoke──▶ askWwi (Rayfin function, app identity)
 - **Safe by design.** One read-only `SELECT` per query, no comments or second statements, and streaming that cancels after 50 rows. The browser only ever sees a bounded result: the answer, the SQL, row counts and token cost.
 - **Transparent.** Each answer has a fold-out with the SQL Claude ran and what it cost.
 
+![Ask WWI in PROD with the generated SQL unfolded](docs/images/chat-prod-sql-expanded.png)
+
 ![Ask WWI in DEV: top 5 customers by profit](docs/images/chat-dev-answer.png)
 
 ![Ask WWI in STG, answering from the STG warehouse (22:36 snapshot)](docs/images/chat-stg-answer.png)
@@ -213,6 +226,9 @@ Token use, as shown under each answer:
 | DEV | Which 5 customers generated the most profit? | 1 | 4,259 | $0.000698 |
 | STG | Which 5 customers generated the most profit? | 1 | 3,736 | $0.000542 |
 | PROD | Which 3 stock items sold the most units? | 1 | 3,577 | $0.000476 |
+| PROD | Which sales territory has the best profit margin? | 1 | 4,155 | $0.000630 |
+| PROD | Which 5 customers generated the most profit? | 1 | 3,846 | $0.000562 |
+| PROD | Which state brings in the most revenue? | 1 | 3,870 | $0.000545 |
 
 The answers match the dashboard and the Phase 5 agent. The Mideast margin (53.04%) matches the territory ranking, and Wingtip Toys (Sarversville, PA) is top by profit at $336,557,655 in every stage.
 

@@ -11,14 +11,21 @@ export type ChatMessage =
       usage?: { inputTokens: number; outputTokens: number; modelCalls: number; estimatedCostUsd: number };
     };
 
-/** Prior question/answer pairs for follow-ups; failed answers are left out. */
-export function toHistory(messages: ChatMessage[], maxTurns = 6): { question: string; answer: string }[] {
-  const turns: { question: string; answer: string }[] = [];
+export type HistoryTurn = { question: string; answer: string; queries: string[] };
+
+/**
+ * Prior question/answer pairs for follow-ups, each with the SQL that produced it,
+ * so the agent knows its earlier numbers came from queries. Failed answers and
+ * failed queries are left out.
+ */
+export function toHistory(messages: ChatMessage[], maxTurns = 6): HistoryTurn[] {
+  const turns: HistoryTurn[] = [];
   for (let i = 0; i < messages.length - 1; i++) {
     const q = messages[i];
     const a = messages[i + 1];
     if (q.role === 'user' && a.role === 'assistant' && !a.failed) {
-      turns.push({ question: q.text, answer: a.text });
+      const queries = (a.queries ?? []).filter((x) => !x.error && x.sql.trim()).map((x) => x.sql);
+      turns.push({ question: q.text, answer: a.text, queries });
     }
   }
   return turns.slice(-maxTurns);

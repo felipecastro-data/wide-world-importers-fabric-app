@@ -18,7 +18,7 @@
 
 export type AppFunctionsSchema = {
   askWwi: {
-    input: { question: string; history: { question: string; answer: string }[] };
+    input: { question: string; history: { question: string; answer: string; queries?: undefined | string[] }[] };
     output: { ok: true; answer: string; model: string; queries: { sql: string; rowCount?: undefined | number; error?: undefined | string }[]; usage: { inputTokens: number; outputTokens: number; modelCalls: number; estimatedCostUsd: number } } | { ok: false; code: 'INVALID_INPUT' | 'SECRET_NOT_CONFIGURED' | 'UNKNOWN_STAGE' | 'WAREHOUSE_UNAVAILABLE' | 'AUTHENTICATION_FAILED' | 'PROVIDER_REJECTED' | 'PROVIDER_TIMEOUT'; message: string };
   };
 };

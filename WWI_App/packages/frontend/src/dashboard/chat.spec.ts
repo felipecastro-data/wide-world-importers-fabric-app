@@ -6,12 +6,19 @@ describe('toHistory', () => {
   it('pairs questions with successful answers and skips failures', () => {
     const messages: ChatMessage[] = [
       { id: 1, role: 'user', text: 'Top customer?' },
-      { id: 2, role: 'assistant', text: 'Tailspin Toys.' },
+      {
+        id: 2,
+        role: 'assistant',
+        text: 'Tailspin Toys.',
+        queries: [{ sql: 'SELECT bad', error: 'Invalid column' }, { sql: 'SELECT TOP 1 Customer', rowCount: 1 }],
+      },
       { id: 3, role: 'user', text: 'Broken?' },
       { id: 4, role: 'assistant', text: 'Timed out.', failed: true },
       { id: 5, role: 'user', text: 'Pending question' },
     ];
-    expect(toHistory(messages)).toEqual([{ question: 'Top customer?', answer: 'Tailspin Toys.' }]);
+    expect(toHistory(messages)).toEqual([
+      { question: 'Top customer?', answer: 'Tailspin Toys.', queries: ['SELECT TOP 1 Customer'] },
+    ]);
   });
 
   it('keeps only the most recent turns', () => {

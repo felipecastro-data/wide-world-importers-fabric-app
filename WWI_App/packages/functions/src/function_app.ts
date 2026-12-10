@@ -13,6 +13,7 @@ import {
   type RayfinContext,
 } from '@microsoft/fabric-user-data-functions';
 import sql from 'mssql';
+import { historyMessages, parseHistory, type ChatTurn } from './history.js';
 import { validateSql } from './sql-guard.js';
 
 const udf = new UserDataFunctions();
@@ -21,8 +22,6 @@ const MODEL = 'claude-haiku-5-5';
 const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 const PRICE_PER_MTOK = { input: 0.1, output: 0.5 }; // USD, Haiku 5.5
 const MAX_QUESTION_CHARS = 1000;
-const MAX_HISTORY_TURNS = 6;
-const MAX_HISTORY_ANSWER_CHARS = 2000;
 const MAX_MODEL_CALLS = 6;
 const MAX_ROWS = 50;
 const MAX_CELL_CHARS = 200;
@@ -60,6 +59,11 @@ Rules:
 - Aggregate in SQL; return at most 50 rows. fact_sale has ~50 million rows, so always filter or aggregate.
 - If a year matters and you are unsure which years exist, check MIN/MAX of InvoiceDateKey first.
 - Key 0 in each dimension is the "Unknown" member; exclude it from rankings.
+- Dimensions keep history: one person, customer, city or stock item can have several surrogate keys.
+  To rank or total by one of them, join on the key but GROUP BY its business ID (WWIEmployeeID,
+  WWICustomerID, WWICityID, WWIStockItemID) and show the name with MAX().
+- Earlier answers in this chat came from the run_sql calls shown before them; their rows are omitted.
+  Trust those answers. Query again only when the new question needs new numbers.
 - Answer in 1-4 short sentences with the key numbers (thousands separators, 2 decimals for money, USD).
 - Plain text only, no Markdown tables or headings.
 - Base every number on query results. If the data cannot answer the question, say so.
@@ -97,7 +101,7 @@ const RUN_SQL_TOOL = {
   },
 };
 
-export type ChatTurn = { question: string; answer: string };
+export type { ChatTurn };
 
 export type QueryLog = { sql: string; rowCount?: number; error?: string };
 
@@ -221,22 +225,6 @@ function runQuery(
   });
 }
 
-function parseHistory(history: unknown): ChatTurn[] | undefined {
-  if (history == null) return [];
-  if (!Array.isArray(history)) return undefined;
-  const turns: ChatTurn[] = [];
-  for (const turn of history.slice(-MAX_HISTORY_TURNS)) {
-    const { question, answer } = (turn ?? {}) as Partial<ChatTurn>;
-    if (typeof question !== 'string' || typeof answer !== 'string') return undefined;
-    if (!question.trim() || !answer.trim()) continue;
-    turns.push({
-      question: question.trim().slice(0, MAX_QUESTION_CHARS),
-      answer: answer.trim().slice(0, MAX_HISTORY_ANSWER_CHARS),
-    });
-  }
-  return turns;
-}
-
 udf.func(
   'askWwi',
   async (
@@ -248,7 +236,7 @@ udf.func(
     if (!q || q.length > MAX_QUESTION_CHARS) {
       return fail('INVALID_INPUT', `Ask a question between 1 and ${MAX_QUESTION_CHARS} characters.`);
     }
-    const turns = parseHistory(history);
+    const turns = parseHistory(history, MAX_QUESTION_CHARS);
     if (!turns) return fail('INVALID_INPUT', 'The chat history is not valid.');
 
     const workspaceId = /\/workspaces\/([0-9a-f-]{36})\//i.exec(ctx.baseUrl)?.[1]?.toLowerCase();
@@ -263,11 +251,7 @@ udf.func(
       return fail('SECRET_NOT_CONFIGURED', 'The chat service credential is not configured.');
     }
 
-    const messages: Message[] = [];
-    for (const t of turns) {
-      messages.push({ role: 'user', content: t.question }, { role: 'assistant', content: t.answer });
-    }
-    messages.push({ role: 'user', content: q });
+    const messages: Message[] = [...historyMessages(turns), { role: 'user', content: q }];
 
     const queries: QueryLog[] = [];
     const usage = { inputTokens: 0, outputTokens: 0, modelCalls: 0, estimatedCostUsd: 0 };
